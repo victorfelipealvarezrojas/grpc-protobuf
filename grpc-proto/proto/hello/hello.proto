@@ -15,7 +15,7 @@ message HelloResponse {
 }
 
 service HelloService {
-  rpc SayHello(HelloRequest) returns (HelloResponse) {}
+  rpc SayHellos(HelloRequest) returns (HelloResponse) {}
   rpc SayManyHellos(HelloRequest) returns (stream HelloResponse) {}
   rpc SayHelloToEveryone(stream HelloRequest) returns (HelloResponse) {}
   rpc SayHelloContinuous(stream HelloRequest) returns (stream HelloResponse) {}
