@@ -28,9 +28,9 @@ jobs:
 
       - name: Generate Go Source # Paso 3: genera los archivos .go desde los .proto
         shell: bash # Usa bash como intérprete de comandos
+        working-directory: grpc-proto # El Makefile vive en este subdirectorio
         run: |
           make pipeline-build
-
 
       - name: Commit generated files # Paso 5: commitea los archivos generados al repo automáticamente
         uses: stefanzweifel/git-auto-commit-action@v4
