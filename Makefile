@@ -13,7 +13,8 @@ endif
 
 .PHONY: protoc-go
 protoc-go:
-	protoc --go_opt=module=${GO_MODULE} --go_out=. \
+	protoc --proto_path=grpc-proto \
+	--go_opt=module=${GO_MODULE} --go_out=. \
 	--go-grpc_opt=module=${GO_MODULE} --go-grpc_out=. \
 	./grpc-proto/proto/hello/*.proto \
 	./grpc-proto/proto/payment/*.proto \
