@@ -4,7 +4,7 @@ name: Pull Request - Check Protobuf - Go # Nombre del workflow que aparece en Gi
 on:
   pull_request:
     paths:
-      - 'proto/**.proto' # Solo si el PR toca archivos .proto dentro de proto/
+      - 'grpc-proto/proto/**.proto' # Solo si el PR toca archivos .proto dentro de grpc-proto/proto/
 
 jobs:
   generate-protobuf-go: # Nombre del job que agrupa todos los pasos
