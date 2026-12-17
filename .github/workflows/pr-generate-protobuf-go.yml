@@ -19,7 +19,7 @@ jobs:
       - name: Install Go # Paso 2: preparar el entorno con Go
         uses: actions/setup-go@v3 # Instala Go en la máquina virtual
         with:
-          go-version: '1.20'  # Versión de Go a instalar
+          go-version: '1.24'  # Versión de Go a instalar
           check-latest: false  # No busca la versión más reciente automáticamente
           cache: true          # Cachea dependencias para acelerar futuros runs
 
