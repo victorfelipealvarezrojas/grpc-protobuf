@@ -2,15 +2,14 @@ syntax = "proto3";
 
 package hello;
 
-
 option go_package = "github.com/victorfelipealvarezrojas/grpc-protobuf/grpc-proto/protogen/go/hello";
 
-message HelloRequest { 
+message HelloRequest {
   string name = 1;
-  uint32 age = 16;
+  uint32 age  = 16;
 }
 
-message HelloResponse { 
+message HelloResponse {
   string greet = 1;
 }
 
@@ -19,4 +18,5 @@ service HelloService {
   rpc SayManyHello(HelloRequest) returns (stream HelloResponse) {}
   rpc SayHelloToEveryone(stream HelloRequest) returns (HelloResponse) {}
   rpc SayHelloContinuous(stream HelloRequest) returns (stream HelloResponse) {}
+  rpc SayTest(HelloRequest) returns (HelloResponse) {}
 }
