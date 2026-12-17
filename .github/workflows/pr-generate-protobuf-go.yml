@@ -25,6 +25,5 @@ jobs:
 
       - name: Generate Go Source # Paso 3: compilar el protobuf a Go
         shell: bash # Usa bash como intérprete de comandos
-        working-directory: grpc-proto # El Makefile vive en este subdirectorio
         run: |
           make pipeline-build # Genera los archivos .go desde los .proto
