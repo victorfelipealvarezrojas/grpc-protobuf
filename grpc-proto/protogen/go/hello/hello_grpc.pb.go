@@ -20,7 +20,7 @@ const _ = grpc.SupportPackageIsVersion9
 
 const (
 	HelloService_SayHellos_FullMethodName          = "/hello.HelloService/SayHellos"
-	HelloService_SayManyHellos_FullMethodName      = "/hello.HelloService/SayManyHellos"
+	HelloService_SayManyHello_FullMethodName       = "/hello.HelloService/SayManyHello"
 	HelloService_SayHelloToEveryone_FullMethodName = "/hello.HelloService/SayHelloToEveryone"
 	HelloService_SayHelloContinuous_FullMethodName = "/hello.HelloService/SayHelloContinuous"
 )
@@ -30,7 +30,7 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type HelloServiceClient interface {
 	SayHellos(ctx context.Context, in *HelloRequest, opts ...grpc.CallOption) (*HelloResponse, error)
-	SayManyHellos(ctx context.Context, in *HelloRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[HelloResponse], error)
+	SayManyHello(ctx context.Context, in *HelloRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[HelloResponse], error)
 	SayHelloToEveryone(ctx context.Context, opts ...grpc.CallOption) (grpc.ClientStreamingClient[HelloRequest, HelloResponse], error)
 	SayHelloContinuous(ctx context.Context, opts ...grpc.CallOption) (grpc.BidiStreamingClient[HelloRequest, HelloResponse], error)
 }
@@ -53,9 +53,9 @@ func (c *helloServiceClient) SayHellos(ctx context.Context, in *HelloRequest, op
 	return out, nil
 }
 
-func (c *helloServiceClient) SayManyHellos(ctx context.Context, in *HelloRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[HelloResponse], error) {
+func (c *helloServiceClient) SayManyHello(ctx context.Context, in *HelloRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[HelloResponse], error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	stream, err := c.cc.NewStream(ctx, &HelloService_ServiceDesc.Streams[0], HelloService_SayManyHellos_FullMethodName, cOpts...)
+	stream, err := c.cc.NewStream(ctx, &HelloService_ServiceDesc.Streams[0], HelloService_SayManyHello_FullMethodName, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -70,7 +70,7 @@ func (c *helloServiceClient) SayManyHellos(ctx context.Context, in *HelloRequest
 }
 
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
-type HelloService_SayManyHellosClient = grpc.ServerStreamingClient[HelloResponse]
+type HelloService_SayManyHelloClient = grpc.ServerStreamingClient[HelloResponse]
 
 func (c *helloServiceClient) SayHelloToEveryone(ctx context.Context, opts ...grpc.CallOption) (grpc.ClientStreamingClient[HelloRequest, HelloResponse], error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
@@ -103,7 +103,7 @@ type HelloService_SayHelloContinuousClient = grpc.BidiStreamingClient[HelloReque
 // for forward compatibility.
 type HelloServiceServer interface {
 	SayHellos(context.Context, *HelloRequest) (*HelloResponse, error)
-	SayManyHellos(*HelloRequest, grpc.ServerStreamingServer[HelloResponse]) error
+	SayManyHello(*HelloRequest, grpc.ServerStreamingServer[HelloResponse]) error
 	SayHelloToEveryone(grpc.ClientStreamingServer[HelloRequest, HelloResponse]) error
 	SayHelloContinuous(grpc.BidiStreamingServer[HelloRequest, HelloResponse]) error
 	mustEmbedUnimplementedHelloServiceServer()
@@ -119,8 +119,8 @@ type UnimplementedHelloServiceServer struct{}
 func (UnimplementedHelloServiceServer) SayHellos(context.Context, *HelloRequest) (*HelloResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SayHellos not implemented")
 }
-func (UnimplementedHelloServiceServer) SayManyHellos(*HelloRequest, grpc.ServerStreamingServer[HelloResponse]) error {
-	return status.Error(codes.Unimplemented, "method SayManyHellos not implemented")
+func (UnimplementedHelloServiceServer) SayManyHello(*HelloRequest, grpc.ServerStreamingServer[HelloResponse]) error {
+	return status.Error(codes.Unimplemented, "method SayManyHello not implemented")
 }
 func (UnimplementedHelloServiceServer) SayHelloToEveryone(grpc.ClientStreamingServer[HelloRequest, HelloResponse]) error {
 	return status.Error(codes.Unimplemented, "method SayHelloToEveryone not implemented")
@@ -167,16 +167,16 @@ func _HelloService_SayHellos_Handler(srv interface{}, ctx context.Context, dec f
 	return interceptor(ctx, in, info, handler)
 }
 
-func _HelloService_SayManyHellos_Handler(srv interface{}, stream grpc.ServerStream) error {
+func _HelloService_SayManyHello_Handler(srv interface{}, stream grpc.ServerStream) error {
 	m := new(HelloRequest)
 	if err := stream.RecvMsg(m); err != nil {
 		return err
 	}
-	return srv.(HelloServiceServer).SayManyHellos(m, &grpc.GenericServerStream[HelloRequest, HelloResponse]{ServerStream: stream})
+	return srv.(HelloServiceServer).SayManyHello(m, &grpc.GenericServerStream[HelloRequest, HelloResponse]{ServerStream: stream})
 }
 
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
-type HelloService_SayManyHellosServer = grpc.ServerStreamingServer[HelloResponse]
+type HelloService_SayManyHelloServer = grpc.ServerStreamingServer[HelloResponse]
 
 func _HelloService_SayHelloToEveryone_Handler(srv interface{}, stream grpc.ServerStream) error {
 	return srv.(HelloServiceServer).SayHelloToEveryone(&grpc.GenericServerStream[HelloRequest, HelloResponse]{ServerStream: stream})
@@ -206,8 +206,8 @@ var HelloService_ServiceDesc = grpc.ServiceDesc{
 	},
 	Streams: []grpc.StreamDesc{
 		{
-			StreamName:    "SayManyHellos",
-			Handler:       _HelloService_SayManyHellos_Handler,
+			StreamName:    "SayManyHello",
+			Handler:       _HelloService_SayManyHello_Handler,
 			ServerStreams: true,
 		},
 		{
