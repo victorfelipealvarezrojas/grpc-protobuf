@@ -126,12 +126,13 @@ const file_proto_hello_hello_proto_rawDesc = "" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x10\n" +
 	"\x03age\x18\x10 \x01(\rR\x03age\"%\n" +
 	"\rHelloResponse\x12\x14\n" +
-	"\x05greet\x18\x01 \x01(\tR\x05greet2\x93\x02\n" +
+	"\x05greet\x18\x01 \x01(\tR\x05greet2\xcb\x02\n" +
 	"\fHelloService\x128\n" +
 	"\tSayHellos\x12\x13.hello.HelloRequest\x1a\x14.hello.HelloResponse\"\x00\x12=\n" +
 	"\fSayManyHello\x12\x13.hello.HelloRequest\x1a\x14.hello.HelloResponse\"\x000\x01\x12C\n" +
 	"\x12SayHelloToEveryone\x12\x13.hello.HelloRequest\x1a\x14.hello.HelloResponse\"\x00(\x01\x12E\n" +
-	"\x12SayHelloContinuous\x12\x13.hello.HelloRequest\x1a\x14.hello.HelloResponse\"\x00(\x010\x01BPZNgithub.com/victorfelipealvarezrojas/grpc-protobuf/grpc-proto/protogen/go/hellob\x06proto3"
+	"\x12SayHelloContinuous\x12\x13.hello.HelloRequest\x1a\x14.hello.HelloResponse\"\x00(\x010\x01\x126\n" +
+	"\aSayTest\x12\x13.hello.HelloRequest\x1a\x14.hello.HelloResponse\"\x00BPZNgithub.com/victorfelipealvarezrojas/grpc-protobuf/grpc-proto/protogen/go/hellob\x06proto3"
 
 var (
 	file_proto_hello_hello_proto_rawDescOnce sync.Once
@@ -155,12 +156,14 @@ var file_proto_hello_hello_proto_depIdxs = []int32{
 	0, // 1: hello.HelloService.SayManyHello:input_type -> hello.HelloRequest
 	0, // 2: hello.HelloService.SayHelloToEveryone:input_type -> hello.HelloRequest
 	0, // 3: hello.HelloService.SayHelloContinuous:input_type -> hello.HelloRequest
-	1, // 4: hello.HelloService.SayHellos:output_type -> hello.HelloResponse
-	1, // 5: hello.HelloService.SayManyHello:output_type -> hello.HelloResponse
-	1, // 6: hello.HelloService.SayHelloToEveryone:output_type -> hello.HelloResponse
-	1, // 7: hello.HelloService.SayHelloContinuous:output_type -> hello.HelloResponse
-	4, // [4:8] is the sub-list for method output_type
-	0, // [0:4] is the sub-list for method input_type
+	0, // 4: hello.HelloService.SayTest:input_type -> hello.HelloRequest
+	1, // 5: hello.HelloService.SayHellos:output_type -> hello.HelloResponse
+	1, // 6: hello.HelloService.SayManyHello:output_type -> hello.HelloResponse
+	1, // 7: hello.HelloService.SayHelloToEveryone:output_type -> hello.HelloResponse
+	1, // 8: hello.HelloService.SayHelloContinuous:output_type -> hello.HelloResponse
+	1, // 9: hello.HelloService.SayTest:output_type -> hello.HelloResponse
+	5, // [5:10] is the sub-list for method output_type
+	0, // [0:5] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
